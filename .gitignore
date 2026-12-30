@@ -1,0 +1,6 @@
+# Built place files and local tools
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+rojo.exe

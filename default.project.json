@@ -1,0 +1,35 @@
+{
+  "name": "Passengers",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" }
+    },
+    "ServerScriptService": {
+      "Server": { "$path": "src/server" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": { "$path": "src/client" }
+      }
+    },
+    "Players": {
+      "$properties": { "CharacterAutoLoads": false }
+    },
+    "Workspace": {
+      "$properties": { "StreamingEnabled": false }
+    },
+    "Lighting": {
+      "$properties": {
+        "ClockTime": 0,
+        "Brightness": 0.4,
+        "Ambient": [0.05, 0.05, 0.08],
+        "OutdoorAmbient": [0.06, 0.06, 0.1],
+        "FogColor": [0.01, 0.01, 0.02],
+        "FogStart": 40,
+        "FogEnd": 380,
+        "GlobalShadows": true
+      }
+    }
+  }
+}
