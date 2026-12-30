@@ -1,4 +1,4 @@
--- Turns W/A/S/D (or a gamepad or touch controls) into car movement for the driver.
+-- Turns W/A/S/D (or a gamepad or touch controls) into van movement for the driver.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -26,7 +26,7 @@ local function currentSeat(): VehicleSeat?
 end
 
 function DriveController.start()
-	local settings = Config.Car
+	local settings = Config.Van
 	local state = ReplicatedStorage:WaitForChild("RoundState")
 	local activeSeat: VehicleSeat? = nil
 	local speed = 0
@@ -52,7 +52,7 @@ function DriveController.start()
 		local throttle = if driving then seat.ThrottleFloat else 0
 		local turn = if driving then seat.SteerFloat else 0
 
-		-- After hitting something, carry on from the speed the car really has.
+		-- After hitting something, carry on from the speed the van really has.
 		local realSpeed = root.AssemblyLinearVelocity:Dot(root.CFrame.LookVector)
 		if math.abs(speed - realSpeed) > 25 then
 			speed = realSpeed
@@ -70,7 +70,7 @@ function DriveController.start()
 			speed = approach(speed, 0, settings.Coasting * dt)
 		end
 
-		-- Turning needs some speed, and flips direction in reverse like a real car.
+		-- Turning needs some speed, and flips direction in reverse like a real van.
 		heading -= turn * settings.TurnRate * math.clamp(speed / 30, -1, 1) * dt
 		local facing = CFrame.Angles(0, heading, 0)
 		steer.CFrame = facing

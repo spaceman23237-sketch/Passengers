@@ -17,7 +17,6 @@ local function build(): Model
 		p.Anchored = true
 		p.CanCollide = false
 		p.CanTouch = false
-		p.CanQuery = false
 		p.Size = size
 		p.CFrame = offset
 		p.Color = color
@@ -51,10 +50,7 @@ function Demon.start()
 	local shown: Vector3? = nil
 
 	RunService.PreRender:Connect(function(dt)
-		local car = Workspace:FindFirstChild("Car")
-		local root = car and car:FindFirstChild("Root") :: BasePart?
-		local phase = state:GetAttribute("Phase")
-		if not root or (phase ~= "Driving" and phase ~= "Caught") then
+		if not state:GetAttribute("DemonVisible") then
 			model.Parent = nil
 			shown = nil
 			return
@@ -63,20 +59,22 @@ function Demon.start()
 		local target = state:GetAttribute("DemonPosition") :: Vector3
 		local position = if shown then shown:Lerp(target, 1 - math.exp(-12 * dt)) else target
 		shown = position
-		local lookAt = Vector3.new(root.Position.X, 0, root.Position.Z)
-		if (lookAt - position).Magnitude > 0.5 then
+		local look = state:GetAttribute("DemonLook") :: Vector3
+		if (look - position).Magnitude > 0.5 then
 			local sway = math.sin(os.clock() * 9) * 0.12
-			-- Every part was built around (0, 0, 0), so the pivot has to be moved from there.
-			local ground = CFrame.lookAt(position, lookAt) * CFrame.Angles(0, 0, sway)
-			model:PivotTo(ground * CFrame.new(0, 9, 0))
+			-- The body is 9 studs up, and the body is what gets moved.
+			model:PivotTo(CFrame.lookAt(position, look) * CFrame.Angles(0, 0, sway) * CFrame.new(0, 9, 0))
 		end
 		model.Parent = Workspace
 
-		local near = (state:GetAttribute("Gap") :: number) < Config.Demon.NearDistance
-		local lightsOn = not near or math.noise(os.clock() * 9, 0.5) > -0.15
-		for _, item in (car :: Instance):GetDescendants() do
-			if item:IsA("SpotLight") then
-				item.Enabled = lightsOn
+		local van = Workspace:FindFirstChild("Van")
+		if van and state:GetAttribute("Phase") == "Driving" then
+			local near = (state:GetAttribute("Gap") :: number) < Config.Demon.NearDistance
+			local lightsOn = not near or math.noise(os.clock() * 9, 0.5) > -0.15
+			for _, item in van:GetDescendants() do
+				if item:IsA("SpotLight") then
+					item.Enabled = lightsOn
+				end
 			end
 		end
 	end)

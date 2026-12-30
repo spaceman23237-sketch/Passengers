@@ -1,10 +1,11 @@
--- Builds the night road, forest, wrecked cars and the gas station at the end.
+-- Builds the night road, forest and wrecked cars, plus the church at the end.
 local Lighting = game:GetService("Lighting")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local RoadPath = require(ReplicatedStorage.Shared.RoadPath)
+local Church = require(script.Parent.Church)
 
 local World = {}
 
@@ -32,7 +33,7 @@ end
 
 local function buildRoad(parent: Instance)
 	local road = Config.Road
-	for distance = -200, road.Length + 400, road.SegmentLength do
+	for distance = -200, road.Length, road.SegmentLength do
 		local a = RoadPath.pointAt(distance)
 		local b = RoadPath.pointAt(distance + road.SegmentLength)
 		local frame = CFrame.lookAt((a + b) / 2, b)
@@ -50,7 +51,7 @@ local function buildRoad(parent: Instance)
 end
 
 local function buildForest(parent: Instance, random: Random)
-	for distance = -100, Config.Road.Length + 200, 36 do
+	for distance = -100, Config.Road.Length - 60, 36 do
 		for _, side in { -1, 1 } do
 			local away = Config.Road.Width / 2 + random:NextNumber(14, 90)
 			local at = RoadPath.pointAt(distance + random:NextNumber(-14, 14)) + Vector3.new(side * away, 0, 0)
@@ -81,21 +82,6 @@ local function buildWrecks(parent: Instance, random: Random)
 	end
 end
 
-local function buildGasStation(parent: Instance)
-	local frame = RoadPath.frameAt(Config.Road.Length)
-	local width = Config.Road.Width
-	for _, side in { -1, 1 } do
-		part(parent, "Pillar", Vector3.new(3, 24, 3), frame * CFrame.new(side * (width / 2 + 4), 12, 0), Color3.fromRGB(200, 200, 200), Enum.Material.Metal, true)
-	end
-	part(parent, "Canopy", Vector3.new(width + 20, 3, 40), frame * CFrame.new(0, 25, 0), Color3.fromRGB(220, 220, 220), Enum.Material.Metal, false)
-	local lamp = part(parent, "Lamp", Vector3.new(width, 0.5, 30), frame * CFrame.new(0, 23, 0), Color3.fromRGB(255, 244, 214), Enum.Material.Neon, false)
-	local light = Instance.new("PointLight")
-	light.Range = 60
-	light.Brightness = 4
-	light.Color = lamp.Color
-	light.Parent = lamp
-end
-
 function World.build()
 	-- Studio's starter template would show through the road and hide the fog.
 	local baseplate = Workspace:FindFirstChild("Baseplate")
@@ -114,7 +100,7 @@ function World.build()
 	buildRoad(folder)
 	buildForest(folder, random)
 	buildWrecks(folder, random)
-	buildGasStation(folder)
+	Church.build(folder)
 	folder.Parent = Workspace
 end
 

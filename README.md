@@ -1,8 +1,6 @@
 # Passengers
 
-A Roblox horror game. You're driving down a forest road at night and something is following you. Reach the gas station before it reaches you.
-
-This is the first version: one road, one car, one demon.
+A Roblox horror game for up to 4 players. You're on a camper van trip at night. Pick who comes along, watch out for the hitchhiker, outrun the demon, and kill it in the church at the end of the road.
 
 ## Set up your Windows PC (once)
 
@@ -15,20 +13,30 @@ If Windows warns about an unknown app, that's because `rojo.exe` or `start.bat` 
 
 ## Play it
 
-Press **Play** (or F5) in Studio. The world looks empty until then, because the scripts build the road when the game starts.
+Press **Play** (or F5) in Studio. The world looks empty until then, because the scripts build it when the game starts. Press **Stop** (Shift+F5) to finish.
 
-| Key | What it does |
-| --- | --- |
-| W | Drive |
-| A / D | Steer |
-| S | Brake, then reverse |
-| Right mouse drag | Look around, including behind you |
+1. **Welcome screen:** pick Girl (Maya) or Boy (Jake), then **Start the trip**. The first player to join picks, starts and drives. Friends ride in the back.
+2. **The road:** drive toward the church. The grass slows you down, and wrecks with orange lights block one side.
+3. **The hitchhiker:** drive past, or stop and see what happens.
+4. **The chase:** don't let the demon catch the van. Your headlights flicker when it's close.
+5. **The church:** click or tap the demon to hit it with the cross. Keep moving and dodge the fireballs.
+6. **Thank you screen:** then it goes back to the start.
 
-- Stay on the road. The grass slows you down.
-- Swerve around the wrecks with orange lights.
-- Your headlights flicker when it's close.
+| Key | In the van | In the church |
+| --- | --- | --- |
+| W A S D | Drive, steer, brake and reverse | Walk |
+| Space | | Jump |
+| Mouse | Hold right button to look around | Click to use the cross |
 
-Press **Stop** (Shift+F5) to finish.
+## Turn on voices and multiplayer
+
+The characters speak with Roblox's text-to-speech, which may not work until the game is on Roblox. Without it you still get captions.
+
+1. In Studio, choose **File > Publish to Roblox** and give the game a name. It stays private until you make it public.
+2. In the game's settings on the [Creator Dashboard](https://create.roblox.com/dashboard/creations), set the maximum players per server to **4**.
+3. To test with several players on your own PC, use Studio's **Test** tab, pick the number of players and start a local server.
+
+The **Invite friends** button only works in the real Roblox app, not in Studio.
 
 ## Get new changes
 
@@ -38,14 +46,13 @@ Press **Stop** (Shift+F5) to finish.
 
 Edit scripts in the files, not in Studio. Rojo copies from the files into Studio, so script edits made in Studio get overwritten.
 
-## Change how it feels
+## Change things
 
-The numbers are in `src/shared/Config.luau`: car speed, demon speed, road length and more. For an easier game, lower the demon's `EndSpeed`. For a scarier one, raise it.
-
-## Where things are
-
-| Folder | What's in it |
+| File in `src/shared` | What you can change |
 | --- | --- |
-| `src/server` | Builds the world and car, runs the chase |
-| `src/client` | Driving, how the demon looks, screen text |
-| `src/shared` | Settings, road shape, chase rules |
+| `Config.luau` | Speeds, road length, demon health and damage |
+| `Dialogue.luau` | Everything the characters say |
+| `Cast.luau` | Which voice each character uses |
+| `Sounds.luau` | Sound effects, with steps for swapping in better ones |
+
+The rest: `src/server` runs the game and builds the world, and `src/client` handles driving, screens, voices and sound.

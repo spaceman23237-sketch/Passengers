@@ -3,15 +3,21 @@ local Config = require(script.Parent.Config)
 
 local Chase = {}
 
--- The demon speeds up as the car gets closer to the end of the road.
+-- How far through the chase the van is: 0 at the hitchhiker, 1 at the church.
+function Chase.progressAt(distance: number): number
+	local start = Config.Hitchhiker.Distance
+	return math.clamp((distance - start) / (Config.Road.Length - start), 0, 1)
+end
+
+-- The demon speeds up as the van gets closer to the church.
 function Chase.speedAt(progress: number): number
 	local demon = Config.Demon
 	return demon.StartSpeed + (demon.EndSpeed - demon.StartSpeed) * math.clamp(progress, 0, 1)
 end
 
--- Returns the demon's next position and how far it is from the car.
-function Chase.step(demonPosition: Vector3, carPosition: Vector3, progress: number, dt: number): (Vector3, number)
-	local target = Vector3.new(carPosition.X, 0, carPosition.Z)
+-- Returns the demon's next position and how far it is from the van.
+function Chase.step(demonPosition: Vector3, vanPosition: Vector3, progress: number, dt: number): (Vector3, number)
+	local target = Vector3.new(vanPosition.X, 0, vanPosition.Z)
 	local offset = target - demonPosition
 	local gap = offset.Magnitude
 	if gap < 0.01 then
